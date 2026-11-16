@@ -1,16 +1,27 @@
 package com.javanfood.javanfood.api.v1.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.Date;
 
-public record VendaDiariaResponse(Long restauranteId,
-                                  @JsonFormat(pattern = "dd/MM/yyyy") LocalDate data, Long totalVendas,
-                                  BigDecimal totalFaturado) {
 
-    public VendaDiariaResponse(Long restauranteId, Date data, Long totalVendas, BigDecimal totalFaturado) {
-        this(restauranteId, new java.sql.Date(data.getTime()).toLocalDate(), totalVendas, totalFaturado);
-    }
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class VendaDiariaResponse {
+
+    private Long restauranteId;
+
+    @JsonFormat(pattern = "dd/MM/yyyy")
+    private Date data;
+
+    private Long totalVendas;
+    private BigDecimal totalFaturado;
+
 }
