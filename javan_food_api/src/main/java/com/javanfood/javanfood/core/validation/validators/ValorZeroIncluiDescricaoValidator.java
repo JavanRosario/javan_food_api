@@ -1,7 +1,8 @@
-package com.javanfood.javanfood.core.validation;
+package com.javanfood.javanfood.core.validation.validators;
 
 import java.math.BigDecimal;
 
+import com.javanfood.javanfood.core.validation.anotations.ValorZeroIncluiDescricao;
 import org.springframework.beans.BeanUtils;
 
 import jakarta.validation.ConstraintValidator;

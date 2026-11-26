@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.exc.PropertyBindingException;
 import com.javanfood.javanfood.api.v1.dto.errors.FieldViolation;
 import com.javanfood.javanfood.domain.exception.*;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -29,6 +31,7 @@ import java.util.stream.Collectors;
 
 @ControllerAdvice
 @AllArgsConstructor
+@Slf4j
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     private final MessageSource messageSource;
@@ -38,6 +41,34 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             + "Tente novamente e se o problema persistir, entre em contato"
             + " com o administrador do sistema";
 
+    @Override
+    protected ResponseEntity<Object> handleMaxUploadSizeExceededException(
+            MaxUploadSizeExceededException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
+
+        HttpStatus httpStatus = HttpStatus.PAYLOAD_TOO_LARGE;
+        ProblemType problemType = ProblemType.ARQUIVO_MUITO_GRANDE;
+
+        String requestUri = ((ServletWebRequest) request)
+                .getRequest()
+                .getRequestURI();
+
+        String detail = "O arquivo enviado excede o tamanho máximo permitido.";
+
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                httpStatus, detail);
+
+        problemDetail.setTitle(problemType.getTitle());
+        problemDetail.setType(URI.create(problemType.getUri()));
+        problemDetail.setInstance(URI.create(requestUri));
+        problemDetail.setProperty("code", problemType.getCode());
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        return handleExceptionInternal(
+                ex, problemDetail, headers, httpStatus, request);
+    }
 
     @ExceptionHandler(OrdenacaoInvalidaException.class)
     public ResponseEntity<?> handleOrdenacaoInvalidaException(
@@ -180,18 +211,33 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<?> handleException(RuntimeException e, WebRequest webRequest) {
+
+        log.error("Erro interno inesperado na aplicação", e);
+
         HttpStatus httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
         ProblemType problemType = ProblemType.ERRO_NO_SISTEMA;
-        String requestUri = ((ServletWebRequest) webRequest).getRequest().getRequestURI();
 
+        String requestUri = ((ServletWebRequest) webRequest)
+                .getRequest()
+                .getRequestURI();
 
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(httpStatus, MSG_ERRO_GENERICA);
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                httpStatus,
+                MSG_ERRO_GENERICA
+        );
+
         problemDetail.setTitle(problemType.getTitle());
         problemDetail.setType(URI.create(problemType.getUri()));
         problemDetail.setInstance(URI.create(requestUri));
         problemDetail.setProperty("timestamp", Instant.now());
 
-        return handleExceptionInternal(e, problemDetail, new HttpHeaders(), httpStatus, webRequest);
+        return handleExceptionInternal(
+                e,
+                problemDetail,
+                new HttpHeaders(),
+                httpStatus,
+                webRequest
+        );
     }
 
 

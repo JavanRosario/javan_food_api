@@ -4,9 +4,9 @@ import com.javanfood.javanfood.api.v1.dto.filters.PedidoFilter;
 import com.javanfood.javanfood.core.data.PageableTranslator;
 import com.javanfood.javanfood.domain.exception.NegocioException;
 import com.javanfood.javanfood.domain.exception.PedidoNaoEncontradoException;
-import com.javanfood.javanfood.infrastructure.repository.spec.PedidoSpecification;
 import com.javanfood.javanfood.domain.model.*;
 import com.javanfood.javanfood.domain.repository.PedidoRepository;
+import com.javanfood.javanfood.infrastructure.repository.spec.PedidoSpecification;
 import jakarta.annotation.Nonnull;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -89,7 +89,7 @@ public class PedidoService {
 
     private void calcularItemPedido(Pedido pedido, Long restauranteId, Restaurante restaurante) {
         for (ItemPedido item : pedido.getItemPedido()) {
-            Produto produto = produtoService.buscarOuFalha(item.getProduto().getId());
+            Produto produto = produtoService.buscarOuFalha(item.getProduto().getId(), restauranteId);
 
             if (!produto.getRestaurante().getId().equals(restauranteId)) {
                 throw new NegocioException(String.format(

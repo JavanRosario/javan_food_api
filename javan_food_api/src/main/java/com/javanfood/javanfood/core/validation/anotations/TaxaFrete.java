@@ -1,4 +1,4 @@
-package com.javanfood.javanfood.core.validation;
+package com.javanfood.javanfood.core.validation.anotations;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

@@ -3,7 +3,7 @@ package com.javanfood.javanfood.domain.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.javanfood.javanfood.core.validation.Groups;
+import com.javanfood.javanfood.core.validation.anotations.Groups;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

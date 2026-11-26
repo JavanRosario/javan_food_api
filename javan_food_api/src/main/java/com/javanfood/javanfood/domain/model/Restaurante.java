@@ -1,7 +1,7 @@
 package com.javanfood.javanfood.domain.model;
 
-import com.javanfood.javanfood.core.validation.Groups;
-import com.javanfood.javanfood.core.validation.ValorZeroIncluiDescricao;
+import com.javanfood.javanfood.core.validation.anotations.Groups;
+import com.javanfood.javanfood.core.validation.anotations.ValorZeroIncluiDescricao;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

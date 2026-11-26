@@ -1,7 +1,8 @@
-package com.javanfood.javanfood.core.validation;
+package com.javanfood.javanfood.core.validation.validators;
 
 import java.math.BigDecimal;
 
+import com.javanfood.javanfood.core.validation.anotations.Multiplo;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
