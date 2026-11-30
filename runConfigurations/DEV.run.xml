@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="DEV" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <envs>
+      <env name="db_name" value="postgres" />
+      <env name="db_password" value="postgres" />
+    </envs>
+    <module name="javanfood" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.javanfood.javanfood.JavanfoodApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

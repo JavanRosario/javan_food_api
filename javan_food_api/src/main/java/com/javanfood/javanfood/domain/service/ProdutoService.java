@@ -3,7 +3,7 @@ package com.javanfood.javanfood.domain.service;
 import com.javanfood.javanfood.domain.exception.ProdutoNaoEncontradoException;
 import com.javanfood.javanfood.domain.model.Produto;
 import com.javanfood.javanfood.domain.model.Restaurante;
-import com.javanfood.javanfood.domain.repository.ProdutoRepositoryRepository;
+import com.javanfood.javanfood.domain.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +13,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProdutoService {
 
-    private final ProdutoRepositoryRepository produtoRepository;
+    private final ProdutoRepository produtoRepository;
 
     public Produto buscarOuFalha(Long produtoId, Long restauranteId) {
         return produtoRepository.findById(produtoId).orElseThrow(() -> new ProdutoNaoEncontradoException(produtoId, restauranteId));

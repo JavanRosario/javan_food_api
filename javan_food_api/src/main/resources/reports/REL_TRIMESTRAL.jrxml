@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://sourceforge.net"
+              xmlns:xsi="http://w3.org"
+              xsi:schemaLocation="http://sourceforge.net http://sourceforge.net"
+              name="Relatorio_Acompanhamento_SSJG" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20"
+              rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <!-- Parâmetros Gerais e Curva S -->
+    <parameter name="ORGAO" class="java.lang.String" isForPrompting="false">
+        <defaultValueExpression><![CDATA["CASNAV"]]></defaultValueExpression>
+    </parameter>
+    <parameter name="NOME_PROJETO" class="java.lang.String" isForPrompting="false">
+        <defaultValueExpression><![CDATA["Sistema Simulador para Jogos de Guerra - SSJG"]]></defaultValueExpression>
+    </parameter>
+    <parameter name="DATA_INICIO" class="java.lang.String"/>
+    <parameter name="DATA_TERMINO" class="java.lang.String"/>
+    <parameter name="PRAZO" class="java.lang.String"/>
+    <parameter name="VALOR_PREVISTO" class="java.lang.String"/>
+    <parameter name="VALOR_RECEBIDO" class="java.lang.String"/>
+
+    <!-- Imagens dos Gráficos (ou DataSource para <lineChart>) -->
+    <parameter name="IMG_CURVA_FISICA" class="java.awt.Image"/>
+    <parameter name="IMG_CURVA_FINANCEIRA" class="java.awt.Image"/>
+
+    <!-- Parâmetros de Relato Qualitativo -->
+    <parameter name="BREVE_DESCRICAO" class="java.lang.String"/>
+    <parameter name="DIF_RH" class="java.lang.String"/>
+    <parameter name="DIF_MATERIAIS" class="java.lang.String"/>
+    <parameter name="DIF_CONTRATOS" class="java.lang.String"/>
+    <parameter name="DIF_RELACIONAMENTOS" class="java.lang.String"/>
+    <parameter name="DIF_OUTROS" class="java.lang.String"/>
+    <parameter name="ACOES_ADOTADAS" class="java.lang.String"/>
+    <parameter name="SUGESTOES" class="java.lang.String"/>
+
+    <!-- CABEÇALHO -->
+    <title>
+        <band height="55" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="50" backcolor="#003366"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement x="10" y="5" width="535" height="18" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="11" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{ORGAO}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="10" y="23" width="535" height="22" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="13" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{NOME_PROJETO}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- DADOS CURVA S + GRÁFICOS -->
+    <detail>
+        <band height="530" splitType="Stretch">
+            <!-- Bloco Dados Curva S Física -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="5" width="270" height="20" backcolor="#E6EEF8"/>
+                <box leftPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Dados da Curva “S” Física]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="25" width="270" height="45"/>
+                <box topPadding="4" leftPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Data de Início: " + $P{DATA_INICIO} + "\n" +
+"Data do Término Prevista: " + $P{DATA_TERMINO} + "\n" +
+"Prazo: " + $P{PRAZO}]]></textFieldExpression>
+            </textField>
+
+            <!-- Bloco Dados Curva S Financeira -->
+            <staticText>
+                <reportElement mode="Opaque" x="285" y="5" width="270" height="20" backcolor="#E6EEF8"/>
+                <box leftPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Dados da Curva “S” Financeira]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="285" y="25" width="270" height="45"/>
+                <box topPadding="4" leftPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Valor Total Previsto: " + $P{VALOR_PREVISTO} + "\n" +
+"Valor Recebido: " + $P{VALOR_RECEBIDO}]]></textFieldExpression>
+            </textField>
+
+            <!-- Gráfico Evolução Física -->
+            <image scaleImage="RetainShape" hAlign="Center" vAlign="Middle">
+                <reportElement x="0" y="80" width="555" height="175"/>
+                <box>
+                    <pen lineWidth="0.5" lineColor="#E0E0E0"/>
+                </box>
+                <imageExpression><![CDATA[$P{IMG_CURVA_FISICA}]]></imageExpression>
+            </image>
+
+            <!-- Gráfico Evolução Financeira -->
+            <image scaleImage="RetainShape" hAlign="Center" vAlign="Middle">
+                <reportElement x="0" y="262" width="555" height="175"/>
+                <box>
+                    <pen lineWidth="0.5" lineColor="#E0E0E0"/>
+                </box>
+                <imageExpression><![CDATA[$P{IMG_CURVA_FINANCEIRA}]]></imageExpression>
+            </image>
+
+            <!-- Breve Descrição -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="445" width="555" height="20" backcolor="#E6EEF8"/>
+                <box leftPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Breve Descrição]]></text>
+            </staticText>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement positionType="Float" x="0" y="465" width="555" height="55"/>
+                <box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{BREVE_DESCRICAO}]]></textFieldExpression>
+            </textField>
+        </band>
+
+        <!-- SEGUNDA BANDA: DIFICULDADES, AÇÕES E SUGESTÕES -->
+        <band height="280" splitType="Stretch">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="5" width="555" height="28" backcolor="#E6EEF8"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8.5" isBold="true"/>
+                </textElement>
+                <text>
+                    <![CDATA[Relatar (de forma não superficial, clara e objetiva) as dificuldades que estão impactando ou que poderão impactar o cronograma do projeto, caso hajam, quanto à:]]></text>
+            </staticText>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement positionType="Float" x="0" y="33" width="555" height="130"/>
+                <box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement markup="styled">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["<b>• Recursos humanos:</b> " + ($P{DIF_RH} != null ? $P{DIF_RH} : "Sem óbices no período.") + "\n\n" +
+"<b>• Aquisição de materiais:</b> " + ($P{DIF_MATERIAIS} != null ? $P{DIF_MATERIAIS} : "Sem óbices no período.") + "\n\n" +
+"<b>• Contratos, acordos e parcerias:</b> " + ($P{DIF_CONTRATOS} != null ? $P{DIF_CONTRATOS} : "Sem óbices no período.") + "\n\n" +
+"<b>• Relacionamentos institucionais (Fundação de Apoio, Órgão de Fomento e/ou demais atores envolvidos):</b> " + ($P{DIF_RELACIONAMENTOS} != null ? $P{DIF_RELACIONAMENTOS} : "Sem óbices no período.") + "\n\n" +
+"<b>• Outros óbices julgados pertinentes:</b> " + ($P{DIF_OUTROS} != null ? $P{DIF_OUTROS} : "Não há.")]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement positionType="Float" mode="Opaque" x="0" y="168" width="555" height="22"
+                               backcolor="#E6EEF8"/>
+                <box leftPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8.5" isBold="true"/>
+                </textElement>
+                <text>
+                    <![CDATA[Relatar as ações adotadas e sugestões de medidas que poderão ser empreendidas para mitigar as dificuldades relatadas acima, caso hajam:]]></text>
+            </staticText>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+                <reportElement positionType="Float" x="0" y="190" width="555" height="80"/>
+                <box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement markup="styled">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["<b>Ações adotadas:</b> " + ($P{ACOES_ADOTADAS} != null ? $P{ACOES_ADOTADAS} : "N/A") + "\n\n" +
+"<b>Sugestões:</b> " + ($P{SUGESTOES} != null ? $P{SUGESTOES} : "N/A")]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>
