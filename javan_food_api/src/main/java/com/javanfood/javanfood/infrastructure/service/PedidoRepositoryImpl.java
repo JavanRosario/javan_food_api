@@ -1,4 +1,4 @@
-package com.javanfood.javanfood.infrastructure.repository;
+package com.javanfood.javanfood.infrastructure.service;
 
 import com.javanfood.javanfood.api.v1.dto.filters.VendaDiariaFilter;
 import com.javanfood.javanfood.api.v1.dto.response.VendaDiariaResponse;

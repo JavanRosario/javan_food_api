@@ -1,6 +1,6 @@
-package com.javanfood.javanfood.infrastructure.repository;
+package com.javanfood.javanfood.infrastructure.service;
 
-import com.javanfood.javanfood.domain.repository.RestauranteRepositoryQueries;
+import com.javanfood.javanfood.domain.repository.queries.RestauranteRepositoryQueries;
 
 import com.javanfood.javanfood.infrastructure.repository.spec.RestauranteSpecs;
 import com.javanfood.javanfood.domain.model.Restaurante;

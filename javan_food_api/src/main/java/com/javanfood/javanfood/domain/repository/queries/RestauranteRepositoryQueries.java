@@ -1,4 +1,4 @@
-package com.javanfood.javanfood.domain.repository;
+package com.javanfood.javanfood.domain.repository.queries;
 
 import com.javanfood.javanfood.domain.model.Restaurante;
 

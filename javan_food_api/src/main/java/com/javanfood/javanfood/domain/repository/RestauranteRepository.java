@@ -1,6 +1,7 @@
 package com.javanfood.javanfood.domain.repository;
 
 import com.javanfood.javanfood.domain.model.Restaurante;
+import com.javanfood.javanfood.domain.repository.queries.RestauranteRepositoryQueries;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;

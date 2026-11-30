@@ -1,4 +1,4 @@
-package com.javanfood.javanfood.infrastructure.repository;
+package com.javanfood.javanfood.infrastructure.service;
 
 import com.javanfood.javanfood.domain.repository.CustomJpaRepository;
 import jakarta.persistence.EntityManager;
