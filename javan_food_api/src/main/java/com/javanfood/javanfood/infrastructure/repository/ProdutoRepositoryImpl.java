@@ -8,7 +8,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class ProdutoRepositoryRepositoryImpl implements ProdutoRepositoryQueries {
+public class ProdutoRepositoryImpl implements ProdutoRepositoryQueries {
 
     @PersistenceContext
     private EntityManager entityManager;

@@ -2,7 +2,7 @@ package com.javanfood.javanfood.domain.service;
 
 import com.javanfood.javanfood.domain.model.FotoProduto;
 import com.javanfood.javanfood.domain.model.Produto;
-import com.javanfood.javanfood.domain.repository.ProdutoRepositoryRepository;
+import com.javanfood.javanfood.domain.repository.ProdutoRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,7 +14,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class CatalogoFotoProdutoService {
 
-    private final ProdutoRepositoryRepository produtoRepository;
+    private final ProdutoRepository produtoRepository;
     private final ProdutoService produtoService;
 
 

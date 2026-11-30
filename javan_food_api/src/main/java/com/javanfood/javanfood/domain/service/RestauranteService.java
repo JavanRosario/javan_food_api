@@ -6,7 +6,7 @@ import com.javanfood.javanfood.api.v1.mapper.produto.ProdutoRequestMapper;
 import com.javanfood.javanfood.api.v1.mapper.restaurante.RestauranteRequestMapper;
 import com.javanfood.javanfood.domain.exception.*;
 import com.javanfood.javanfood.domain.model.*;
-import com.javanfood.javanfood.domain.repository.ProdutoRepositoryRepository;
+import com.javanfood.javanfood.domain.repository.ProdutoRepository;
 import com.javanfood.javanfood.domain.repository.RestauranteRepository;
 import com.javanfood.javanfood.domain.repository.projection.RestauranteNomeProjection;
 import com.javanfood.javanfood.domain.repository.projection.RestauranteResumidoProjection;
@@ -27,7 +27,7 @@ public class RestauranteService {
     private final CidadeService cidadeService;
     private final RestauranteRequestMapper restauranteRequestMapper;
     private final FormaPagamentoService formaPagamentoService;
-    private final ProdutoRepositoryRepository produtoRepository;
+    private final ProdutoRepository produtoRepository;
     private final ProdutoRequestMapper produtoRequestMapper;
 
     @Transactional
